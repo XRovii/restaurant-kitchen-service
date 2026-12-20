@@ -20,18 +20,6 @@ class CookAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (
         ("Kitchen Info", {"fields": ("years_of_experience",)}),
     )
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        (
-            "Kitchen Info",
-            {
-                "fields": (
-                    "first_name",
-                    "last_name",
-                    "years_of_experience",
-                )
-            },
-        ),
-    )
 
 
 @admin.register(Dish)
