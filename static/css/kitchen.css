@@ -1,0 +1,76 @@
+:root {
+  --bg-main: #090d16;
+  --bg-card: rgba(17, 24, 39, 0.78);
+  --border-glass: rgba(148, 163, 184, 0.18);
+  --accent-primary: #38bdf8;
+  --accent-secondary: #a855f7;
+  --text-muted-custom: #94a3b8;
+}
+
+body.bg-body-tertiary {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.14), transparent 42%),
+    var(--bg-main) !important;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: rgba(9, 13, 22, 0.82) !important;
+  backdrop-filter: blur(12px);
+  border-color: var(--border-glass) !important;
+}
+
+.navbar-brand {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.nav-pills .nav-link {
+  color: var(--text-muted-custom);
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.nav-pills .nav-link:hover {
+  color: #fff;
+  border-color: var(--border-glass);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-pills .nav-link.active,
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+  border: none !important;
+  color: #090d16 !important;
+  font-weight: 600;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+  border-color: var(--border-glass);
+}
+
+.form-control,
+.form-select {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  border-color: var(--border-glass) !important;
+  color: #f8fafc !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2) !important;
+}
