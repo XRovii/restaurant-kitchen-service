@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 m-0">Dishes</h1>
+    <a href="{% url 'kitchen:dish-create' %}" class="btn btn-primary btn-sm">+ Add Dish</a>
+  </div>
+  <form method="get" class="d-flex gap-2 mb-3" style="max-width: 360px;">
+    {{ search_form|crispy }}
+    <button class="btn btn-outline-light btn-sm align-self-start mt-1">Search</button>
+  </form>
+  <table class="table table-dark table-striped">
+    <thead><tr><th>Name</th><th>Type</th><th>Price</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+      {% for dish in dish_list %}
+        <tr>
+          <td><a href="{% url 'kitchen:dish-detail' dish.pk %}">{{ dish.name }}</a></td>
+          <td>{{ dish.dish_type.name }}</td>
+          <td>{{ dish.price }}</td>
+          <td class="text-end">
+            <a href="{% url 'kitchen:dish-update' dish.pk %}" class="btn btn-sm btn-outline-light">Edit</a>
+            <a href="{% url 'kitchen:dish-delete' dish.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-secondary">No dishes yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include "includes/pagination.html" %}
+{% endblock %}

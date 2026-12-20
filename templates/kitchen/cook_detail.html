@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card p-4">
+    <h1 class="h4">{{ cook.username }}</h1>
+    <p class="text-secondary">{{ cook.first_name }} {{ cook.last_name }} · {{ cook.years_of_experience }} yrs exp</p>
+    <h2 class="h6 mt-3">Dishes</h2>
+    <ul>
+      {% for dish in cook.dishes.all %}
+        <li><a href="{% url 'kitchen:dish-detail' dish.pk %}">{{ dish.name }}</a></li>
+      {% empty %}
+        <li class="text-secondary">No dishes yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}
