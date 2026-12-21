@@ -384,20 +384,15 @@ a {
 
 /* animated background */
 body { background: #101822; }
-body::before,
-body::after {
+body::before {
   content: "";
   position: fixed;
+  top: 0;
+  right: 0;
   bottom: 0;
-  height: clamp(260px, 40vh, 360px);
-  width: calc((100% - var(--sidebar-width)) / 2);
-  background: url("../img/banner-animated.svg") no-repeat;
-  background-size: auto 100%;
+  left: var(--sidebar-width);
+  background: url("../img/background.svg") center bottom / cover no-repeat;
   pointer-events: none;
   z-index: -1;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  mask-image: linear-gradient(to bottom, transparent, #000 35%);
 }
-body::before { left: var(--sidebar-width); background-position: left bottom; }
-body::after { right: 0; background-position: right bottom; }
-@media (max-width: 768px) { body::before, body::after { display: none; } }
+@media (max-width: 768px) { body::before { display: none; } }
