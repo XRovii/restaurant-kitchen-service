@@ -399,3 +399,41 @@ body::before {
 
 .ic { width: 1.25em; height: 1.25em; vertical-align: middle; }
 .quick-icon .ic { width: 24px; height: 24px; }
+
+/* redesign */
+
+body { font-family: Manrope, "Segoe UI", sans-serif; }
+.app-sidebar, .app-topbar { background: rgba(14, 20, 28, .78); backdrop-filter: blur(14px); }
+.app-content { padding: 32px; }
+.app-content h1 { font-weight: 800; letter-spacing: -.02em; }
+.app-content h1.h4 { font-size: 1.75rem; }
+.panel-card, .kpi-card, .card, .table {
+  background-color: rgba(24, 33, 44, .72);
+  border: 1px solid rgba(148, 210, 200, .13);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .25);
+  backdrop-filter: blur(12px);
+}
+.quick-item { background: rgba(255, 255, 255, .035); border-radius: 14px; }
+.quick-item:hover { border-color: #2dd4bf; box-shadow: 0 10px 28px rgba(45, 212, 191, .16); }
+.quick-icon { width: 52px; height: 52px; border-radius: 15px; }
+.kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi-value { font-size: 2.4rem; }
+.kpi-sub, .quick-item .text-secondary { color: #9aa9b8 !important; }
+.status-pill { display: none; }
+.sidebar-link { padding: 11px 12px; border-radius: 11px; }
+.sidebar-link.active { box-shadow: inset 3px 0 0 #2dd4bf; }
+.table { --bs-table-bg: transparent; --bs-table-striped-bg: transparent; --bs-table-hover-bg: transparent; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.table > :not(caption) > * > * { padding: 15px 20px; vertical-align: middle; }
+.table tbody tr:hover > * { background: rgba(45, 212, 191, .07); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table td a:not(.btn) { color: #5eead4; font-weight: 600; }
+.table td a.btn-outline-light { color: #e2e8f0; }
+.table td a.btn-outline-danger { color: #f87171; }
+.table td a.btn:hover { color: #0b0d11; }
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-primary { background: #2dd4bf; border-color: #2dd4bf; color: #06231f; }
+.btn-primary:hover, .btn-primary:focus-visible { background: #5eead4; border-color: #5eead4; color: #06231f; }
+.form-control, .form-select { padding: 10px 14px; }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .kpi-grid { grid-template-columns: 1fr; } }
