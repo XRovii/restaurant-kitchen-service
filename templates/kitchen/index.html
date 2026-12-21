@@ -14,22 +14,22 @@
     <div class="text-secondary small">Get started with your kitchen management</div>
     <div class="quick-grid">
       <a href="{% url 'kitchen:ingredient-create' %}" class="quick-item">
-        <div class="quick-icon icon-cyan">+</div>
+        <div class="quick-icon icon-cyan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
         <div class="fw-semibold small">Add Ingredient</div>
         <div class="text-secondary" style="font-size: 0.76rem;">Add new items to inventory</div>
       </a>
       <a href="{% url 'kitchen:dish-create' %}" class="quick-item">
-        <div class="quick-icon icon-blue">🍽</div>
+        <div class="quick-icon icon-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></div>
         <div class="fw-semibold small">Create Dish</div>
         <div class="text-secondary" style="font-size: 0.76rem;">Build new menu dishes</div>
       </a>
       <a href="{% url 'kitchen:dish-type-create' %}" class="quick-item">
-        <div class="quick-icon icon-orange">🗂</div>
+        <div class="quick-icon icon-orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></div>
         <div class="fw-semibold small">Add Section</div>
         <div class="text-secondary" style="font-size: 0.76rem;">Manage dish categories</div>
       </a>
       <a href="{% url 'kitchen:cook-list' %}" class="quick-item">
-        <div class="quick-icon icon-purple">👨‍🍳</div>
+        <div class="quick-icon icon-purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14a4 4 0 0 1-1-7.9 6 6 0 0 1 12 0A4 4 0 0 1 17 14v6H7v-6zM7 17h10"/></svg></div>
         <div class="fw-semibold small">Kitchen Staff</div>
         <div class="text-secondary" style="font-size: 0.76rem;">Assign cooks &amp; view roster</div>
       </a>
@@ -43,7 +43,7 @@
         <div class="kpi-value">{{ num_dishes }}</div>
         <div class="kpi-sub">Dishes available in kitchen</div>
       </div>
-      <div class="kpi-badge-icon badge-soft-teal">🍽</div>
+      <div class="kpi-badge-icon badge-soft-teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></div>
     </div>
 
     <div class="kpi-card">
@@ -52,7 +52,7 @@
         <div class="kpi-value">{{ num_dish_types }}</div>
         <div class="kpi-sub">Menu sections configured</div>
       </div>
-      <div class="kpi-badge-icon badge-soft-blue">🗂</div>
+      <div class="kpi-badge-icon badge-soft-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></div>
     </div>
 
     <div class="kpi-card">
@@ -61,7 +61,7 @@
         <div class="kpi-value">{{ num_cooks }}</div>
         <div class="kpi-sub">Registered cooks</div>
       </div>
-      <div class="kpi-badge-icon badge-soft-purple">👨‍🍳</div>
+      <div class="kpi-badge-icon badge-soft-purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14a4 4 0 0 1-1-7.9 6 6 0 0 1 12 0A4 4 0 0 1 17 14v6H7v-6zM7 17h10"/></svg></div>
     </div>
 
     <div class="kpi-card">
@@ -70,7 +70,7 @@
         <div class="kpi-value">{{ num_ingredients }}</div>
         <div class="kpi-sub">Inventory items tracked</div>
       </div>
-      <div class="kpi-badge-icon badge-soft-amber">🧂</div>
+      <div class="kpi-badge-icon badge-soft-amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-9 6-16 15-17 0 10-6 15-12 14M5 21c2-5 5-8 9-10"/></svg></div>
     </div>
   </div>
 {% endblock %}

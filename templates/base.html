@@ -18,26 +18,26 @@
 
       <div class="sidebar-section">Service</div>
       <a href="{% url 'kitchen:index' %}" class="sidebar-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
-        <span>▦</span> Dashboard
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span> Dashboard
       </a>
       <a href="{% url 'kitchen:dish-list' %}" class="sidebar-link {% if 'dish-' in request.resolver_match.url_name and 'type' not in request.resolver_match.url_name %}active{% endif %}">
-        <span>🍽</span> Dishes &amp; Recipes
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></span> Dishes &amp; Recipes
       </a>
       <a href="{% url 'kitchen:dish-type-list' %}" class="sidebar-link {% if 'dish-type' in request.resolver_match.url_name %}active{% endif %}">
-        <span>🗂</span> Sections / Types
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span> Sections / Types
       </a>
 
       <div class="sidebar-section">Inventory</div>
       <a href="{% url 'kitchen:ingredient-list' %}" class="sidebar-link {% if 'ingredient' in request.resolver_match.url_name %}active{% endif %}">
-        <span>🧂</span> Ingredients
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-9 6-16 15-17 0 10-6 15-12 14M5 21c2-5 5-8 9-10"/></svg></span> Ingredients
       </a>
 
       <div class="sidebar-section">Tools</div>
       <a href="{% url 'kitchen:cook-list' %}" class="sidebar-link {% if 'cook' in request.resolver_match.url_name %}active{% endif %}">
-        <span>👨‍🍳</span> Kitchen Staff
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14a4 4 0 0 1-1-7.9 6 6 0 0 1 12 0A4 4 0 0 1 17 14v6H7v-6zM7 17h10"/></svg></span> Kitchen Staff
       </a>
       <a href="/admin/" class="sidebar-link">
-        <span>⚙</span> Admin Panel
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span> Admin Panel
       </a>
 
       <div class="sidebar-footer">
