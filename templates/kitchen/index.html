@@ -1,33 +1,76 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard — Kitchen Service{% endblock %}
+{% block title %}Dashboard — PrepFlow{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
 
 {% block content %}
-  <h1 class="h3 mb-4">Kitchen Dashboard</h1>
-  <div class="row g-3">
-    <div class="col-6 col-md-3">
-      <div class="card p-3">
-        <div class="text-secondary small">Dishes</div>
-        <div class="fs-3 fw-bold">{{ num_dishes }}</div>
-      </div>
+  <div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">Kitchen Management Dashboard</h1>
+    <div class="text-secondary small">Welcome back! Here&apos;s your kitchen overview.</div>
+  </div>
+
+  <div class="panel-card">
+    <div class="fw-semibold">Quick Actions</div>
+    <div class="text-secondary small">Get started with your kitchen management</div>
+    <div class="quick-grid">
+      <a href="{% url 'kitchen:ingredient-create' %}" class="quick-item">
+        <div class="quick-icon icon-cyan">+</div>
+        <div class="fw-semibold small">Add Ingredient</div>
+        <div class="text-secondary" style="font-size: 0.76rem;">Add new items to inventory</div>
+      </a>
+      <a href="{% url 'kitchen:dish-create' %}" class="quick-item">
+        <div class="quick-icon icon-blue">🍽</div>
+        <div class="fw-semibold small">Create Dish</div>
+        <div class="text-secondary" style="font-size: 0.76rem;">Build new menu dishes</div>
+      </a>
+      <a href="{% url 'kitchen:dish-type-create' %}" class="quick-item">
+        <div class="quick-icon icon-orange">🗂</div>
+        <div class="fw-semibold small">Add Section</div>
+        <div class="text-secondary" style="font-size: 0.76rem;">Manage dish categories</div>
+      </a>
+      <a href="{% url 'kitchen:cook-list' %}" class="quick-item">
+        <div class="quick-icon icon-purple">👨‍🍳</div>
+        <div class="fw-semibold small">Kitchen Staff</div>
+        <div class="text-secondary" style="font-size: 0.76rem;">Assign cooks &amp; view roster</div>
+      </a>
     </div>
-    <div class="col-6 col-md-3">
-      <div class="card p-3">
-        <div class="text-secondary small">Dish Types</div>
-        <div class="fs-3 fw-bold">{{ num_dish_types }}</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-label">Total Dishes <span class="status-pill">Ready</span></div>
+        <div class="kpi-value">{{ num_dishes }}</div>
+        <div class="kpi-sub">Dishes available in kitchen</div>
       </div>
+      <div class="kpi-badge-icon badge-soft-teal">🍽</div>
     </div>
-    <div class="col-6 col-md-3">
-      <div class="card p-3">
-        <div class="text-secondary small">Cooks</div>
-        <div class="fs-3 fw-bold">{{ num_cooks }}</div>
+
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-label">Dish Types <span class="status-pill">Ready</span></div>
+        <div class="kpi-value">{{ num_dish_types }}</div>
+        <div class="kpi-sub">Menu sections configured</div>
       </div>
+      <div class="kpi-badge-icon badge-soft-blue">🗂</div>
     </div>
-    <div class="col-6 col-md-3">
-      <div class="card p-3">
-        <div class="text-secondary small">Ingredients</div>
-        <div class="fs-3 fw-bold">{{ num_ingredients }}</div>
+
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-label">Kitchen Staff <span class="status-pill">Ready</span></div>
+        <div class="kpi-value">{{ num_cooks }}</div>
+        <div class="kpi-sub">Registered cooks</div>
       </div>
+      <div class="kpi-badge-icon badge-soft-purple">👨‍🍳</div>
+    </div>
+
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-label">Total Ingredients <span class="status-pill">Ready</span></div>
+        <div class="kpi-value">{{ num_ingredients }}</div>
+        <div class="kpi-sub">Inventory items tracked</div>
+      </div>
+      <div class="kpi-badge-icon badge-soft-amber">🧂</div>
     </div>
   </div>
 {% endblock %}
