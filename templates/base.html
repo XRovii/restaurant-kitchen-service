@@ -59,6 +59,7 @@
     <div class="app-main">
       <header class="app-topbar">
         <div class="d-flex align-items-center">
+          <button type="button" id="navToggle" class="btn btn-sm btn-outline-secondary me-3" aria-label="Toggle menu">&#9776;</button>
           <span class="topbar-title">{% block topbar_title %}Kitchen Service{% endblock %}</span>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -82,5 +83,14 @@
       </main>
     </div>
   </div>
+  <script>
+    // show or hide the sidebar, remember the choice
+    const toggle = document.getElementById("navToggle");
+    if (localStorage.getItem("navHidden") === "1") document.body.classList.add("nav-hidden");
+    toggle.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("nav-hidden");
+      localStorage.setItem("navHidden", hidden ? "1" : "0");
+    });
+  </script>
 </body>
 </html>

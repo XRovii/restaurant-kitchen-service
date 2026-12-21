@@ -437,3 +437,18 @@ body { font-family: Manrope, "Segoe UI", sans-serif; }
 .form-control, .form-select { padding: 10px 14px; }
 @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 768px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+/* simple cards */
+.nav-hidden .app-sidebar { display: none; }
+.nav-hidden .app-main { margin-left: 0; }
+.nav-hidden::before { left: 0; }
+.panel-card, .kpi-card, .card, .table { background-color: #18212c; border-color: #273444; border-radius: 8px; box-shadow: none; backdrop-filter: none; }
+.panel-card { background: none; border: 0; padding: 0; }
+.quick-item { display: flex; align-items: center; flex-wrap: wrap; column-gap: 14px; text-align: left; padding: 14px 16px; background: #18212c; border-radius: 8px; }
+.quick-item:hover { transform: none; box-shadow: none; }
+.quick-item > div:not(.quick-icon) { width: calc(100% - 54px); }
+.quick-item .quick-icon { grid-row: span 2; width: 40px; height: 40px; margin: 0; border-radius: 8px; background: #223142; color: #5eead4; }
+.quick-item { display: grid; grid-template-columns: 40px 1fr; }
+.quick-item > div:not(.quick-icon) { width: auto; }
+.kpi-card { border-left: 3px solid #2dd4bf; }
+.kpi-value { font-size: 2rem; }
