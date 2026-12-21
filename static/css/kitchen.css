@@ -377,8 +377,7 @@ a {
 .brand-logo {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  object-fit: cover;
-  background: #ffffff;
+  object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
