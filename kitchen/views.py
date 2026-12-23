@@ -6,6 +6,7 @@ from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.views.decorators.http import require_POST
 
 from kitchen.forms import (
     CookCreationForm,
@@ -202,11 +203,12 @@ class CookDeleteView(StaffRequiredMixin, generic.DeleteView):
 
 
 @login_required
+@require_POST
 def toggle_assign_cook(request, pk: int):
-    cook = Cook.objects.get(id=request.user.id)
     dish = get_object_or_404(Dish, pk=pk)
-    if dish in cook.dishes.all():
-        cook.dishes.remove(dish)
+    dishes = request.user.dishes
+    if dishes.filter(pk=dish.pk).exists():
+        dishes.remove(dish)
     else:
-        cook.dishes.add(dish)
+        dishes.add(dish)
     return redirect("kitchen:dish-detail", pk=pk)
