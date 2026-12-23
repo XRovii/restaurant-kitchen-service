@@ -55,9 +55,13 @@ class KitchenAuthAndViewsTests(TestCase):
 
     def test_search_dishes(self):
         self.client.force_login(self.user)
-        response = self.client.get(reverse("kitchen:dish-list"), {"query": "Margh"})
+        response = self.client.get(
+            reverse("kitchen:dish-list"), {"query": "Margh"}
+        )
         self.assertContains(response, "Margherita")
-        empty_response = self.client.get(reverse("kitchen:dish-list"), {"query": "Nope"})
+        empty_response = self.client.get(
+            reverse("kitchen:dish-list"), {"query": "Nope"}
+        )
         self.assertNotContains(empty_response, "Margherita")
 
     def test_toggle_assign_cook(self):
@@ -96,7 +100,9 @@ class KitchenAuthAndViewsTests(TestCase):
 
 class KitchenRulesTests(TestCase):
     def setUp(self):
-        self.cook = Cook.objects.create_user(username="cook", password="Pass12345!x")
+        self.cook = Cook.objects.create_user(
+            username="cook", password="Pass12345!x"
+        )
         self.staff = Cook.objects.create_user(
             username="boss", password="Pass12345!x", is_staff=True
         )
@@ -154,9 +160,8 @@ class KitchenRulesTests(TestCase):
 
     def test_ingredient_update_and_delete(self):
         item = Ingredient.objects.create(name="Beet")
-        self.client.post(
-            reverse("kitchen:ingredient-update", args=[item.pk]), {"name": "Dill"}
-        )
+        url = reverse("kitchen:ingredient-update", args=[item.pk])
+        self.client.post(url, {"name": "Dill"})
         item.refresh_from_db()
         self.assertEqual(item.name, "Dill")
         self.client.post(reverse("kitchen:ingredient-delete", args=[item.pk]))
