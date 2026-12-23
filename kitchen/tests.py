@@ -170,3 +170,8 @@ class KitchenRulesTests(TestCase):
     def test_dish_form_requires_price(self):
         form = DishForm(data={"name": "X", "dish_type": self.dish_type.pk})
         self.assertIn("price", form.errors)
+
+    def test_ingredient_create(self):
+        url = reverse("kitchen:ingredient-create")
+        self.client.post(url, {"name": "Garlic"})
+        self.assertTrue(Ingredient.objects.filter(name="Garlic").exists())
