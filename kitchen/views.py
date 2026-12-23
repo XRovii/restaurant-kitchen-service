@@ -1,9 +1,12 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.views.decorators.http import require_POST
 
 from kitchen.forms import (
     CookCreationForm,
@@ -14,6 +17,11 @@ from kitchen.forms import (
 from kitchen.models import Dish, DishType, Ingredient
 
 Cook = get_user_model()
+
+
+class StaffRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_staff
 
 
 class IndexView(LoginRequiredMixin, generic.TemplateView):
@@ -61,6 +69,16 @@ class DishTypeUpdateView(LoginRequiredMixin, generic.UpdateView):
 class DishTypeDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = DishType
     success_url = reverse_lazy("kitchen:dish-type-list")
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(
+                self.request,
+                "This type still has dishes. Move or delete them first.",
+            )
+            return redirect(self.success_url)
 
 
 class IngredientListView(LoginRequiredMixin, generic.ListView):
@@ -161,29 +179,36 @@ class CookDetailView(LoginRequiredMixin, generic.DetailView):
     model = Cook
 
 
-class CookCreateView(LoginRequiredMixin, generic.CreateView):
+class CookCreateView(StaffRequiredMixin, generic.CreateView):
     model = Cook
     form_class = CookCreationForm
     success_url = reverse_lazy("kitchen:cook-list")
 
 
-class CookExperienceUpdateView(LoginRequiredMixin, generic.UpdateView):
+class CookExperienceUpdateView(
+    LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView
+):
     model = Cook
     form_class = CookExperienceUpdateForm
     success_url = reverse_lazy("kitchen:cook-list")
 
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or user.pk == self.kwargs["pk"]
 
-class CookDeleteView(LoginRequiredMixin, generic.DeleteView):
+
+class CookDeleteView(StaffRequiredMixin, generic.DeleteView):
     model = Cook
     success_url = reverse_lazy("kitchen:cook-list")
 
 
 @login_required
+@require_POST
 def toggle_assign_cook(request, pk: int):
-    cook = Cook.objects.get(id=request.user.id)
     dish = get_object_or_404(Dish, pk=pk)
-    if dish in cook.dishes.all():
-        cook.dishes.remove(dish)
+    dishes = request.user.dishes
+    if dishes.filter(pk=dish.pk).exists():
+        dishes.remove(dish)
     else:
-        cook.dishes.add(dish)
+        dishes.add(dish)
     return redirect("kitchen:dish-detail", pk=pk)
