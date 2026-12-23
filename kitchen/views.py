@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
@@ -16,6 +16,11 @@ from kitchen.forms import (
 from kitchen.models import Dish, DishType, Ingredient
 
 Cook = get_user_model()
+
+
+class StaffRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_staff
 
 
 class IndexView(LoginRequiredMixin, generic.TemplateView):
@@ -173,19 +178,25 @@ class CookDetailView(LoginRequiredMixin, generic.DetailView):
     model = Cook
 
 
-class CookCreateView(LoginRequiredMixin, generic.CreateView):
+class CookCreateView(StaffRequiredMixin, generic.CreateView):
     model = Cook
     form_class = CookCreationForm
     success_url = reverse_lazy("kitchen:cook-list")
 
 
-class CookExperienceUpdateView(LoginRequiredMixin, generic.UpdateView):
+class CookExperienceUpdateView(
+    LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView
+):
     model = Cook
     form_class = CookExperienceUpdateForm
     success_url = reverse_lazy("kitchen:cook-list")
 
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or user.pk == self.kwargs["pk"]
 
-class CookDeleteView(LoginRequiredMixin, generic.DeleteView):
+
+class CookDeleteView(StaffRequiredMixin, generic.DeleteView):
     model = Cook
     success_url = reverse_lazy("kitchen:cook-list")
 
