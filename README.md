@@ -29,3 +29,11 @@ Open http://127.0.0.1:8000/
 ```bash
 python manage.py test
 ```
+
+## Demo
+
+Login: `user`, password: `user12345`
+
+## AI usage
+
+Most of the code was written with AI assistants (Claude and Gemini).
