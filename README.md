@@ -26,11 +26,12 @@ Open http://127.0.0.1:8000/
 
 ## Tests
 
-```bash
 python manage.py test
-```
 
 ## Demo
+## Live site
+
+https://restaurant-kitchen-service-r1da.onrender.com/
 
 Login: `user`, password: `user12345`
 
